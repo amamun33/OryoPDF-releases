@@ -1,0 +1,46 @@
+name: Report a problem
+description: Something does not work as it should in OryoPDF.
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. Issues here are **public**: do not attach documents with personal or confidential content.
+  - type: input
+    id: version
+    attributes:
+      label: OryoPDF version
+      description: Shown in About (for example 1.0.0-beta.4).
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Computer
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem report
+      description: In OryoPDF, Help → Report a problem… saves a file with the app's log (no documents). Attach it here.
+  - type: dropdown
+    id: data
+    attributes:
+      label: Was any work lost or a file damaged?
+      options:
+        - "No"
+        - "Yes"
