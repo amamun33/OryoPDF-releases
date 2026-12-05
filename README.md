@@ -1,7 +1,7 @@
 # OryoPDF
 
 **Read · Annotate · Research.** A professional PDF workspace for teachers, students and
-researchers, for Windows and macOS (Linux packages are built too).
+researchers, for Windows and macOS.
 
 This repository is where OryoPDF is **downloaded**. It holds the installers, release notes
 and checksums of every version. The source code is not published.
@@ -17,8 +17,6 @@ Under **Assets** on a release, choose the file for your computer:
 |---|---|
 | Windows 10 or 11 (64-bit) | `OryoPDF_<version>_x64-setup.exe` |
 | macOS 12 or later (Apple silicon and Intel) | `OryoPDF_<version>_universal.dmg` |
-| Linux, Debian or Ubuntu (64-bit) | `OryoPDF_<version>_amd64.deb` |
-| Linux, other distributions (64-bit) | `OryoPDF_<version>_amd64.AppImage` |
 
 The other files (`.sig`, `.tar.gz`, `latest.json`) are used by the app's automatic updates;
 you do not need them. The "Source code" archives that GitHub adds to every release contain
@@ -29,21 +27,22 @@ only this page.
 - **Windows:** run the `-setup.exe`. It installs for your user account only, without
   administrator rights. If Windows says "Windows protected your PC", the build is not yet
   code-signed: choose **More info → Run anyway**.
-- **macOS:** open the `.dmg` and drag OryoPDF to Applications.
-- **Linux:** `sudo apt install ./OryoPDF_<version>_amd64.deb`, or make the `.AppImage`
-  executable (`chmod +x`) and run it.
+- **macOS:** open the `.dmg` and drag OryoPDF to Applications. The first time you open it,
+  if macOS says it cannot check OryoPDF for malicious software (the build is not yet
+  notarised by Apple), open **System Settings → Privacy & Security**, scroll down and
+  choose **Open Anyway**, then **Open**. On macOS 14 and earlier you can instead
+  Control-click OryoPDF in Applications and choose **Open**. You only need to do this once.
 
 OryoPDF opens PDFs from **Open with** in your file manager; you can make it the default app
 for PDFs there.
 
 ## Checking a download
 
-Each release has `SHA256SUMS-windows.txt`, `SHA256SUMS-macos.txt` and
-`SHA256SUMS-linux.txt`. The checksum of your file should match the line for it:
+Each release has `SHA256SUMS-windows.txt` and `SHA256SUMS-macos.txt`. The checksum of your
+file should match the line for it:
 
 - Windows (PowerShell): `Get-FileHash .\OryoPDF_<version>_x64-setup.exe`
 - macOS: `shasum -a 256 OryoPDF_<version>_universal.dmg`
-- Linux: `sha256sum -c SHA256SUMS-linux.txt --ignore-missing`
 
 ## Updates
 
