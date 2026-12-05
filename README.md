@@ -16,7 +16,7 @@ Under **Assets** on a release, choose the file for your computer:
 | Your computer | File |
 |---|---|
 | Windows 10 or 11 (64-bit) | `OryoPDF_<version>_x64-setup.exe` |
-| macOS 12 or later (Apple silicon and Intel) | `OryoPDF_<version>_universal.dmg` |
+| macOS 12 or later on Apple silicon (M1 or later) | `OryoPDF_<version>_aarch64.dmg` |
 
 The other files (`.sig`, `.tar.gz`, `latest.json`) are used by the app's automatic updates;
 you do not need them. The "Source code" archives that GitHub adds to every release contain
@@ -38,11 +38,10 @@ for PDFs there.
 
 ## Checking a download
 
-Each release has `SHA256SUMS-windows.txt` and `SHA256SUMS-macos.txt`. The checksum of your
-file should match the line for it:
+Each release has `SHA256SUMS.txt`. The checksum of your file should match the line for it:
 
 - Windows (PowerShell): `Get-FileHash .\OryoPDF_<version>_x64-setup.exe`
-- macOS: `shasum -a 256 OryoPDF_<version>_universal.dmg`
+- macOS: `shasum -a 256 OryoPDF_<version>_aarch64.dmg`
 
 ## Updates
 
